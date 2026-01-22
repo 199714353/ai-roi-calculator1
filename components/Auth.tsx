@@ -30,6 +30,23 @@ export const Auth: React.FC<AuthProps> = ({ onEnterOfflineMode }) => {
       setLoading(false);
     }
   };
+  // 飞书登录处理函数（必须添加）
+  const handleLarkLogin = async () => {
+    setLoading(true);
+    setMessage(null);
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'feishu',
+        options: {
+          redirectTo: window.location.origin,
+        },
+      });
+      if (error) throw error;
+    } catch (error: any) {
+      setMessage({ type: 'error', text: error.message || '飞书登录失败' });
+      setLoading(false);
+    }
+  };
 
   if (!isSupabaseConfigured) {
     return (
