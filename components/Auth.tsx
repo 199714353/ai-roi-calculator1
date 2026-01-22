@@ -6,12 +6,14 @@ import { Calculator, Mail, Lock, Loader2, AlertCircle, WifiOff, ArrowRight, Shie
 interface AuthProps {
   onEnterOfflineMode?: () => void;
 }
+GOTRUE_SECURITY_MANUAL_LINKING_ENABLED: true
 
 export const Auth: React.FC<AuthProps> = ({ onEnterOfflineMode }) => {
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState<{ type: 'error' | 'success', text: string } | null>(null);
+  response = supabase.auth.link_identity({'provider': 'lark'})
 
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
