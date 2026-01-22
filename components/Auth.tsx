@@ -113,6 +113,30 @@ export const Auth: React.FC<AuthProps> = ({ onEnterOfflineMode }) => {
             </div>
           </div>
 
+          // 在表单后面
+          <div className="mt-6">
+            <div className="relative mb-6">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-slate-100"></div>
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-white px-2 text-slate-400">或者使用</span>
+              </div>
+            </div>
+          
+            <button
+              onClick={handleLarkLogin}
+              disabled={loading}
+              className="w-full bg-white border border-slate-200 text-slate-700 p-3 rounded-xl font-semibold hover:bg-slate-50 transition-all flex items-center justify-center gap-3 disabled:opacity-70"
+            >
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="#3370FF"/>
+                <path d="M11 7H13V11H17V13H13V17H11V13H7V11H11V7Z" fill="#3370FF"/>
+              </svg>
+              飞书快捷登录
+            </button>
+          </div>
+
           <button
             type="submit"
             disabled={loading}
