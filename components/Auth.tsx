@@ -30,7 +30,7 @@ export const Auth: React.FC<AuthProps> = ({ onEnterOfflineMode }) => {
       setLoading(false);
     }
   };
-  // 飞书登录处理函数（必须添加）
+  
   const handleLarkLogin = async () => {
     setLoading(true);
     setMessage(null);
